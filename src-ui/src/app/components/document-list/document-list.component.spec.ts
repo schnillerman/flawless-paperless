@@ -918,4 +918,24 @@ describe('DocumentListComponent', () => {
     )
     expect(component.list.currentPage).toEqual(1)
   })
+  const stickyHeader = (): HTMLElement =>
+    fixture.nativeElement.querySelector('.row.sticky-top')
+
+  it('should keep the filtered count and reset button in the sticky header', () => {
+    jest
+      .spyOn(documentListService, 'collectionSize', 'get')
+      .mockReturnValue(docs.length)
+    fixture.detectChanges()
+    documentListService.setFilterRules([
+      {
+        rule_type: FILTER_HAS_TAGS_ANY,
+        value: '10',
+      },
+    ])
+    documentListService.isReloading = false
+    fixture.detectChanges()
+    expect(stickyHeader().textContent).toContain('3 documents')
+    expect(stickyHeader().textContent).toContain('(filtered)')
+    expect(stickyHeader().textContent).toContain('Reset filters')
+  })
 })
