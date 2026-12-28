@@ -991,8 +991,7 @@ describe('DocumentListComponent', () => {
       .spyOn(documentListService, 'collectionSize', 'get')
       .mockReturnValue(manyDocs.length)
     fixture.detectChanges()
-    documentListService.isReloading = false
-    fixture.detectChanges()
+    finishLoading()
     expect(
       fixture.debugElement.queryAll(By.css('ngb-pagination'))
     ).toHaveLength(1)
