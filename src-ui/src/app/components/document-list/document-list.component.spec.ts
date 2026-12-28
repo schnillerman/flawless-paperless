@@ -964,4 +964,12 @@ describe('DocumentListComponent', () => {
     clearButton.click()
     expect(documentListService.selected.size).toEqual(0)
   })
+  it('should keep the page numbers in the sticky header', () => {
+    jest.spyOn(documentListService, 'documents', 'get').mockReturnValue(docs)
+    jest
+      .spyOn(documentListService, 'collectionSize', 'get')
+      .mockReturnValue(100)
+    fixture.detectChanges()
+    expect(stickyHeader().querySelector('ngb-pagination')).not.toBeNull()
+  })
 })

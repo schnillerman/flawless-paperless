@@ -17,3 +17,8 @@ the change was tested by hand.
   - Where: Documents page, select one or more documents, scroll down.
   - Before: "Selected n of N documents" and "Clear selection" scrolled away while the bulk edit bar stayed.
   - Expected: Both stay below the bulk edit bar; "Clear selection" clears the selection.
+
+- [ ] **Page numbers stay visible (#6)**
+  - Where: Documents page with more than one page of results, scroll down and click a page number. Repeat with a narrow window or a phone.
+  - Before: The page numbers above the list scrolled away with the documents.
+  - Expected: They stay below the filter or bulk edit bar, on narrow screens on their own line under the count, and switch pages from any scroll position.
