@@ -921,6 +921,14 @@ describe('DocumentListComponent', () => {
   const stickyHeader = (): HTMLElement =>
     fixture.nativeElement.querySelector('.row.sticky-top')
 
+  // The component is OnPush: setting isReloading alone does not refresh the
+  // view, so also signal a state change of the list
+  const finishLoading = () => {
+    documentListService.isReloading = false
+    documentListService['markChanged']()
+    fixture.detectChanges()
+  }
+
   it('should keep the filtered count and reset button in the sticky header', () => {
     jest
       .spyOn(documentListService, 'collectionSize', 'get')
@@ -943,8 +951,7 @@ describe('DocumentListComponent', () => {
       .spyOn(documentListService, 'collectionSize', 'get')
       .mockReturnValue(docs.length)
     fixture.detectChanges()
-    documentListService.isReloading = false
-    fixture.detectChanges()
+    finishLoading()
     expect(stickyHeader().textContent).toContain('3 documents')
     expect(stickyHeader().textContent).not.toContain('(filtered)')
   })
