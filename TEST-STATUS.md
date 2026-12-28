@@ -12,3 +12,8 @@ the change was tested by hand.
   - Where: Documents page without any filter, scroll down. Also check with a narrow window or a phone.
   - Before: "N documents" scrolled away with the documents.
   - Expected: It stays below the filter bar while only the list scrolls.
+
+- [ ] **Selection count and "Clear selection" stay visible (#5)**
+  - Where: Documents page, select one or more documents, scroll down.
+  - Before: "Selected n of N documents" and "Clear selection" scrolled away while the bulk edit bar stayed.
+  - Expected: Both stay below the bulk edit bar; "Clear selection" clears the selection.
