@@ -938,4 +938,14 @@ describe('DocumentListComponent', () => {
     expect(stickyHeader().textContent).toContain('(filtered)')
     expect(stickyHeader().textContent).toContain('Reset filters')
   })
+  it('should keep the unfiltered document count in the sticky header', () => {
+    jest
+      .spyOn(documentListService, 'collectionSize', 'get')
+      .mockReturnValue(docs.length)
+    fixture.detectChanges()
+    documentListService.isReloading = false
+    fixture.detectChanges()
+    expect(stickyHeader().textContent).toContain('3 documents')
+    expect(stickyHeader().textContent).not.toContain('(filtered)')
+  })
 })
