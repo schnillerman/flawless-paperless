@@ -972,4 +972,25 @@ describe('DocumentListComponent', () => {
     fixture.detectChanges()
     expect(stickyHeader().querySelector('ngb-pagination')).not.toBeNull()
   })
+  it('should show the document count and page numbers only once', () => {
+    const manyDocs = Array.from({ length: 20 }, (_, i) => ({
+      ...docs[0],
+      id: i + 1,
+    }))
+    jest
+      .spyOn(documentListService, 'documents', 'get')
+      .mockReturnValue(manyDocs)
+    jest
+      .spyOn(documentListService, 'collectionSize', 'get')
+      .mockReturnValue(manyDocs.length)
+    fixture.detectChanges()
+    documentListService.isReloading = false
+    fixture.detectChanges()
+    expect(
+      fixture.debugElement.queryAll(By.css('ngb-pagination'))
+    ).toHaveLength(1)
+    expect(
+      fixture.nativeElement.textContent.match(/20 documents/g)
+    ).toHaveLength(1)
+  })
 })

@@ -5,7 +5,8 @@ A fork of [Paperless-ngx](https://github.com/paperless-ngx/paperless-ngx), based
 - **Changes of this fork** (planned work is in the
   [issues](https://github.com/schnillerman/flawless-paperless/issues)):
   - The row with the document count, "Reset filters", "Clear selection" and the page numbers stays visible on the
-    Documents page ([#3](https://github.com/schnillerman/flawless-paperless/issues/3)).
+    Documents page ([#3](https://github.com/schnillerman/flawless-paperless/issues/3)); its second copy at the end of the
+    list is removed ([#7](https://github.com/schnillerman/flawless-paperless/issues/7)).
 - **Test status:** [TEST-STATUS.md](TEST-STATUS.md)
 - **Image:** `ghcr.io/schnillerman/flawless-paperless:main`
 

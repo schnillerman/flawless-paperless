@@ -22,3 +22,8 @@ the change was tested by hand.
   - Where: Documents page with more than one page of results, scroll down and click a page number. Repeat with a narrow window or a phone.
   - Before: The page numbers above the list scrolled away with the documents.
   - Expected: They stay below the filter or bulk edit bar, on narrow screens on their own line under the count, and switch pages from any scroll position.
+
+- [ ] **Document count and page numbers only once (#7)**
+  - Where: Documents page with more than 15 documents on one page, scroll to the end of the list.
+  - Before: The count and the page numbers were repeated below the last document.
+  - Expected: There is no second row at the end; the row below the filter bar is still visible there.
