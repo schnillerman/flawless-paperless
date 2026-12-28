@@ -1,3 +1,16 @@
+# Flawless Paperless
+
+A fork of [Paperless-ngx](https://github.com/paperless-ngx/paperless-ngx), based on its release v3.6.3.
+
+- **Changes of this fork:** none yet. Planned work is in the
+  [issues](https://github.com/schnillerman/flawless-paperless/issues).
+- **Test status:** [TEST-STATUS.md](TEST-STATUS.md)
+- **Image:** `ghcr.io/schnillerman/flawless-paperless:main`
+
+Everything below is the upstream README.
+
+---
+
 [![ci](https://github.com/paperless-ngx/paperless-ngx/workflows/ci/badge.svg)](https://github.com/paperless-ngx/paperless-ngx/actions)
 [![Crowdin](https://badges.crowdin.net/paperless-ngx/localized.svg)](https://crowdin.com/project/paperless-ngx)
 [![Documentation Status](https://img.shields.io/github/deployments/paperless-ngx/paperless-ngx/github-pages?label=docs)](https://docs.paperless-ngx.com)
