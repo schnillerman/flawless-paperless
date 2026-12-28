@@ -3,7 +3,6 @@
 # Notes are taken from .github/release-notes/<tag>.md, otherwise generated from the merged pull requests.
 name: flawless release
 run-name: Release ${{ inputs.tag }}
-
 on:
   workflow_dispatch:
     inputs:
@@ -11,16 +10,16 @@ on:
         description: Release tag, such as v3.6.3+flawless.1.0
         required: true
         type: string
-
 permissions:
   contents: write
   packages: write
-
 jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Check the tag
         env:
           TAG: ${{ inputs.tag }}
@@ -30,8 +29,8 @@ jobs:
           echo "$TAG" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+\+flawless\.[0-9]+\.[0-9]+$' || { echo "not a release tag: $TAG"; exit 1; }
           test "$GITHUB_REF" = refs/heads/main || { echo 'start the release from main'; exit 1; }
           if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" --silent 2>/dev/null; then echo "tag $TAG exists already"; exit 1; fi
-      - uses: docker/setup-buildx-action@v4
-      - uses: docker/login-action@v4
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
