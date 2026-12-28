@@ -1,0 +1,113 @@
+# Builds the Docker image of this fork with upstream's own Dockerfile and publishes it to the GitHub Container
+# Registry of the fork, tagged with the first 8 hex of the commit and with the branch name.
+# The Dockerfile builds the Angular frontend itself (stage compile-frontend: pnpm install, ng build --configuration
+# production) and copies it into the image, so no separate frontend job or artifact is needed.
+name: Publish image
+run-name: Image ${{ inputs.ref || github.ref_name }}
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Branch, tag or SHA of this fork to build
+        default: main
+        required: true
+        type: string
+
+concurrency:
+  group: publish-image-${{ inputs.ref || github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  REGISTRY: ghcr.io
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      # Action pins: the same commits upstream's ci-docker.yml uses at v3.6.3
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+          persist-credentials: false
+
+      - name: Image name and tags
+        id: meta
+        run: |
+          set -eu
+          repo="${GITHUB_REPOSITORY,,}"
+          sha="$(git rev-parse HEAD)"
+          short="${sha:0:8}"
+          ref="${{ inputs.ref || github.ref_name }}"
+          ref="${ref//\//-}"
+          echo "image=${REGISTRY}/${repo}" >> "$GITHUB_OUTPUT"
+          echo "short=${short}" >> "$GITHUB_OUTPUT"
+          {
+            echo "tags<<EOF"
+            echo "${REGISTRY}/${repo}:${short}"
+            echo "${REGISTRY}/${repo}:${ref}"
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+          echo "commit ${sha}, image ${REGISTRY}/${repo}:${short}"
+
+      # The runner disk is small for the Python and Node layers (upstream does the same)
+      - name: Maximize space
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost "$AGENT_TOOLSDIRECTORY"
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - name: Login to GitHub Container Registry
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Labels
+        id: labels
+        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
+        with:
+          images: ${{ steps.meta.outputs.image }}
+
+      # linux/amd64 only: the target host is x86_64; arm64 would double the build time
+      - name: Build and push
+        id: build
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          file: ./Dockerfile
+          platforms: linux/amd64
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.labels.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      # Smoke test: the image starts its Python stack and the frontend was built into it
+      - name: Smoke test
+        run: |
+          set -eu
+          img="${{ steps.meta.outputs.image }}:${{ steps.meta.outputs.short }}"
+          docker pull -q "$img"
+          docker run --rm --entrypoint /bin/sh "$img" -c \
+            'test -f /usr/src/paperless/src/documents/static/frontend/en-US/main.js && cd /usr/src/paperless/src && python3 -c "import paperless.version as v; print(\"version\", v.__full_version_str__)"'
+
+      - name: Summary
+        run: |
+          {
+            echo "### Published"
+            echo ""
+            echo "- \`${{ steps.meta.outputs.image }}:${{ steps.meta.outputs.short }}\`"
+            echo "- digest \`${{ steps.build.outputs.digest }}\`"
+          } >> "$GITHUB_STEP_SUMMARY"
