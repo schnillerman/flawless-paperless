@@ -54,6 +54,16 @@ jobs:
             echo "EOF"
           } >> "$GITHUB_OUTPUT"
           echo "commit ${sha}, image ${REGISTRY}/${repo}:${short}"
+      # Shown in the sidebar next to the upstream version, which the backend and its API keep
+      - name: Fork version
+        id: fork
+        run: |
+          set -eu
+          name=$(ls .github/release-notes 2>/dev/null | sed -n 's/^v.*+\(flawless\.[0-9.]*[0-9]\)\.md$/\1/p' | sort -V | tail -n 1)
+          version="${name:-flawless.1.0}.$(git rev-parse --short=7 HEAD)"
+          sed -i "s/tag: 'prod'/tag: '${version}'/" src-ui/src/environments/environment.prod.ts
+          grep -q "tag: '${version}'" src-ui/src/environments/environment.prod.ts
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
       # The runner disk is small for the Python and Node layers (upstream does the same)
       - name: Maximize space
         run: |
@@ -95,6 +105,15 @@ jobs:
           docker pull -q "$img"
           docker run --rm --entrypoint /bin/sh "$img" -c \
             'test -f /usr/src/paperless/src/documents/static/frontend/en-US/main.js && cd /usr/src/paperless/src && python3 -c "import paperless.version as v; print(\"version\", v.__full_version_str__)"'
+      # The fork version must have reached the built frontend
+      - name: Check the version in the frontend
+        env:
+          IMAGE: ${{ steps.meta.outputs.image }}
+          SHORT: ${{ steps.meta.outputs.short }}
+          VERSION: ${{ steps.fork.outputs.version }}
+        run: |
+          docker run --rm --entrypoint /bin/sh "$IMAGE:$SHORT" -c \
+            "grep -rqF '$VERSION' /usr/src/paperless/src/documents/static/frontend/en-US/"
       - name: Summary
         env:
           IMAGE: ${{ steps.meta.outputs.image }}

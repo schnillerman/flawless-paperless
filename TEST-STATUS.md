@@ -31,3 +31,8 @@ the change was tested by hand.
   - Where: Settings, General, Appearance, "Start page": choose "Documents", save, then open the root address of the application (without "/dashboard").
   - Before: The application always opened the dashboard.
   - Expected: It opens the Documents page. With "Dashboard" (the default) it opens the dashboard; the logo and the sidebar links are unchanged.
+
+- [ ] **Fork version in the sidebar (#20)**
+  - Where: any page, bottom of the sidebar.
+  - Before: Only the upstream version was shown.
+  - Expected: "Paperless-ngx v3.6.3 #flawless.1.0." followed by the commit of the build.
