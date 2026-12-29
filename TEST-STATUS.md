@@ -27,3 +27,7 @@ the change was tested by hand.
   - Where: Documents page with more than 15 documents on one page, scroll to the end of the list.
   - Before: The count and the page numbers were repeated below the last document.
   - Expected: There is no second row at the end; the row below the filter bar is still visible there.
+- [ ] **Start page setting (#1)**
+  - Where: Settings, General, Appearance, "Start page": choose "Documents", save, then open the root address of the application (without "/dashboard").
+  - Before: The application always opened the dashboard.
+  - Expected: It opens the Documents page. With "Dashboard" (the default) it opens the dashboard; the logo and the sidebar links are unchanged.

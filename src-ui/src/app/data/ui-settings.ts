@@ -42,6 +42,11 @@ export enum HideableSidebarItemID {
 
 export const HIDEABLE_SIDEBAR_ITEM_IDS = Object.values(HideableSidebarItemID)
 
+export enum StartPage {
+  Dashboard = 'dashboard',
+  Documents = 'documents',
+}
+
 export const PAPERLESS_GREEN_HEX = '#17541f'
 
 export const SETTINGS_KEYS = {
@@ -49,6 +54,7 @@ export const SETTINGS_KEYS = {
   LANGUAGE: 'language',
   APP_LOGO: 'app_logo',
   APP_TITLE: 'app_title',
+  START_PAGE: 'general-settings:start-page',
   // maintain old general-settings: for backwards compatibility
   BULK_EDIT_CONFIRMATION_DIALOGS:
     'general-settings:bulk-edit:confirmation-dialogs',
@@ -140,6 +146,11 @@ export const SETTINGS: UiSetting[] = [
     key: SETTINGS_KEYS.BULK_EDIT_APPLY_ON_CLOSE,
     type: 'boolean',
     default: false,
+  },
+  {
+    key: SETTINGS_KEYS.START_PAGE,
+    type: 'string',
+    default: StartPage.Dashboard,
   },
   {
     key: SETTINGS_KEYS.SLIM_SIDEBAR,
