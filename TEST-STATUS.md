@@ -7,3 +7,7 @@ the change was tested by hand.
   - Where: Documents page, set a filter (for example a tag), then scroll down. Also check with a narrow window or a phone.
   - Before: "N documents (filtered)" and "Reset filters" scrolled away with the documents.
   - Expected: Both stay below the filter bar while only the list scrolls; "Reset filters" resets the filter.
+- [ ] **Start page setting (#1)**
+  - Where: Settings, General, Appearance, "Start page": choose "Documents", save, then open the root address of the application (without "/dashboard").
+  - Before: The application always opened the dashboard.
+  - Expected: It opens the Documents page. With "Dashboard" (the default) it opens the dashboard; the logo and the sidebar links are unchanged.
