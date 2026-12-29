@@ -4,6 +4,8 @@ A fork of [Paperless-ngx](https://github.com/paperless-ngx/paperless-ngx), based
 
 - **Changes of this fork** (planned work is in the
   [issues](https://github.com/schnillerman/flawless-paperless/issues)):
+  - The row with the document count, "Reset filters", "Clear selection" and the page numbers stays visible on the
+    Documents page ([#3](https://github.com/schnillerman/flawless-paperless/issues/3)).
   - Settings, General: the start page can be the Documents page instead of the dashboard
     ([#1](https://github.com/schnillerman/flawless-paperless/issues/1)).
 - **Test status:** [TEST-STATUS.md](TEST-STATUS.md)

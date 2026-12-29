@@ -3,6 +3,10 @@
 One entry per change of this fork: where to check it, the behavior before and the expected result. A ticked box means
 the change was tested by hand.
 
+- [ ] **Filtered document count and "Reset filters" stay visible (#3)**
+  - Where: Documents page, set a filter (for example a tag), then scroll down. Also check with a narrow window or a phone.
+  - Before: "N documents (filtered)" and "Reset filters" scrolled away with the documents.
+  - Expected: Both stay below the filter bar while only the list scrolls; "Reset filters" resets the filter.
 - [ ] **Start page setting (#1)**
   - Where: Settings, General, Appearance, "Start page": choose "Documents", save, then open the root address of the application (without "/dashboard").
   - Before: The application always opened the dashboard.
