@@ -90,6 +90,8 @@ describe('DocumentListComponent', () => {
   let permissionService: PermissionsService
 
   beforeEach(async () => {
+    // The list view state is stored there and would carry filters into the next test
+    localStorage.clear()
     TestBed.configureTestingModule({
       imports: [RouterTestingModule.withRoutes(routes), DocumentListComponent],
       providers: [
@@ -921,6 +923,14 @@ describe('DocumentListComponent', () => {
   const stickyHeader = (): HTMLElement =>
     fixture.nativeElement.querySelector('.row.sticky-top')
 
+  // The component is OnPush: setting isReloading alone does not refresh the
+  // view, so also signal a state change of the list
+  const finishLoading = () => {
+    documentListService.isReloading = false
+    documentListService['markChanged']()
+    fixture.detectChanges()
+  }
+
   it('should keep the filtered count and reset button in the sticky header', () => {
     jest
       .spyOn(documentListService, 'collectionSize', 'get')
@@ -937,5 +947,14 @@ describe('DocumentListComponent', () => {
     expect(stickyHeader().textContent).toContain('3 documents')
     expect(stickyHeader().textContent).toContain('(filtered)')
     expect(stickyHeader().textContent).toContain('Reset filters')
+  })
+  it('should keep the unfiltered document count in the sticky header', () => {
+    jest
+      .spyOn(documentListService, 'collectionSize', 'get')
+      .mockReturnValue(docs.length)
+    fixture.detectChanges()
+    finishLoading()
+    expect(stickyHeader().textContent).toContain('3 documents')
+    expect(stickyHeader().textContent).not.toContain('(filtered)')
   })
 })
