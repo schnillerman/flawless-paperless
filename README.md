@@ -2,8 +2,10 @@
 
 A fork of [Paperless-ngx](https://github.com/paperless-ngx/paperless-ngx), based on its release v3.6.3.
 
-- **Changes of this fork:** none yet. Planned work is in the
-  [issues](https://github.com/schnillerman/flawless-paperless/issues).
+- **Changes of this fork** (planned work is in the
+  [issues](https://github.com/schnillerman/flawless-paperless/issues)):
+  - Settings, General: the start page can be the Documents page instead of the dashboard
+    ([#1](https://github.com/schnillerman/flawless-paperless/issues/1)).
 - **Test status:** [TEST-STATUS.md](TEST-STATUS.md)
 - **Image:** `ghcr.io/schnillerman/flawless-paperless:main`
 

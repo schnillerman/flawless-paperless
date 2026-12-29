@@ -26,9 +26,10 @@ import {
   PermissionAction,
   PermissionType,
 } from './services/permissions.service'
+import { startPageRedirect } from './utils/start-page'
 
 export const routes: Routes = [
-  { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
+  { path: '', redirectTo: startPageRedirect, pathMatch: 'full' },
   {
     path: '',
     component: AppFrameComponent,
