@@ -90,6 +90,8 @@ describe('DocumentListComponent', () => {
   let permissionService: PermissionsService
 
   beforeEach(async () => {
+    // The list view state is stored there and would carry filters into the next test
+    localStorage.clear()
     TestBed.configureTestingModule({
       imports: [RouterTestingModule.withRoutes(routes), DocumentListComponent],
       providers: [
