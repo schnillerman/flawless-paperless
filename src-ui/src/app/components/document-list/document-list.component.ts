@@ -1,5 +1,5 @@
 import { HiddenTagsBadgeComponent } from 'src/app/components/common/hidden-tags-badge/hidden-tags-badge.component'
-import { AsyncPipe, NgClass, NgTemplateOutlet } from '@angular/common'
+import { AsyncPipe, NgClass } from '@angular/common'
 import {
   Component,
   inject,
@@ -102,7 +102,6 @@ import { SaveViewConfigDialogComponent } from './save-view-config-dialog/save-vi
     HiddenTagsBadgeComponent,
     FormsModule,
     ReactiveFormsModule,
-    NgTemplateOutlet,
     NgbDropdownModule,
     NgbPaginationModule,
     NgClass,
