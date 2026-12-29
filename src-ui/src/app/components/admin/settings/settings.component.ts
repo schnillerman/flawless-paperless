@@ -44,6 +44,7 @@ import {
   HIDEABLE_SIDEBAR_ITEM_IDS,
   HideableSidebarItemID,
   SETTINGS_KEYS,
+  StartPage,
   SuggestionSource,
 } from 'src/app/data/ui-settings'
 import { User } from 'src/app/data/user'
@@ -165,6 +166,7 @@ export class SettingsComponent
     bulkEditApplyOnClose: new FormControl(null),
     documentListItemPerPage: new FormControl(null),
     tagsShowHierarchy: new FormControl(null),
+    startPage: new FormControl(null),
     slimSidebarEnabled: new FormControl(null),
     sidebarHiddenItems: new FormControl<HideableSidebarItemID[]>([]),
     darkModeUseSystem: new FormControl(null),
@@ -217,6 +219,8 @@ export class SettingsComponent
   public readonly GlobalSearchType = GlobalSearchType
 
   public readonly PdfZoomScale = PdfZoomScale
+
+  public readonly StartPage = StartPage
 
   public readonly PdfEditorEditMode = PdfEditorEditMode
   public readonly SuggestionSource = SuggestionSource
@@ -348,6 +352,7 @@ export class SettingsComponent
       documentListItemPerPage: this.settings.get(
         SETTINGS_KEYS.DOCUMENT_LIST_SIZE
       ),
+      startPage: this.settings.get(SETTINGS_KEYS.START_PAGE),
       slimSidebarEnabled: this.settings.get(SETTINGS_KEYS.SLIM_SIDEBAR),
       sidebarHiddenItems: this.settings.get(SETTINGS_KEYS.SIDEBAR_HIDDEN_ITEMS),
       darkModeUseSystem: this.settings.get(SETTINGS_KEYS.DARK_MODE_USE_SYSTEM),
@@ -521,6 +526,10 @@ export class SettingsComponent
     this.settings.set(
       SETTINGS_KEYS.DOCUMENT_LIST_SIZE,
       this.settingsForm.value.documentListItemPerPage
+    )
+    this.settings.set(
+      SETTINGS_KEYS.START_PAGE,
+      this.settingsForm.value.startPage
     )
     this.settings.set(
       SETTINGS_KEYS.SLIM_SIDEBAR,

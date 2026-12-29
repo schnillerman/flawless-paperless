@@ -22,3 +22,7 @@ the change was tested by hand.
   - Where: Documents page with more than one page of results, scroll down and click a page number. Repeat with a narrow window or a phone.
   - Before: The page numbers above the list scrolled away with the documents.
   - Expected: They stay below the filter or bulk edit bar, on narrow screens on their own line under the count, and switch pages from any scroll position.
+- [ ] **Start page setting (#1)**
+  - Where: Settings, General, Appearance, "Start page": choose "Documents", save, then open the root address of the application (without "/dashboard").
+  - Before: The application always opened the dashboard.
+  - Expected: It opens the Documents page. With "Dashboard" (the default) it opens the dashboard; the logo and the sidebar links are unchanged.
