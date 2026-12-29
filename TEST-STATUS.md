@@ -17,3 +17,7 @@ the change was tested by hand.
   - Where: Documents page, select one or more documents, scroll down.
   - Before: "Selected n of N documents" and "Clear selection" scrolled away while the bulk edit bar stayed.
   - Expected: Both stay below the bulk edit bar; "Clear selection" clears the selection.
+- [ ] **Start page setting (#1)**
+  - Where: Settings, General, Appearance, "Start page": choose "Documents", save, then open the root address of the application (without "/dashboard").
+  - Before: The application always opened the dashboard.
+  - Expected: It opens the Documents page. With "Dashboard" (the default) it opens the dashboard; the logo and the sidebar links are unchanged.
