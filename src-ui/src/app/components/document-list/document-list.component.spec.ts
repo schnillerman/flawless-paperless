@@ -957,4 +957,20 @@ describe('DocumentListComponent', () => {
     expect(stickyHeader().textContent).toContain('3 documents')
     expect(stickyHeader().textContent).not.toContain('(filtered)')
   })
+  it('should keep the selection count and clear button in the sticky header', () => {
+    jest.spyOn(documentListService, 'documents', 'get').mockReturnValue(docs)
+    jest
+      .spyOn(documentListService, 'collectionSize', 'get')
+      .mockReturnValue(docs.length)
+    fixture.detectChanges()
+    component.toggleSelected(docs[0], new MouseEvent('click'))
+    documentListService.isReloading = false
+    fixture.detectChanges()
+    expect(stickyHeader().textContent).toContain('Selected 1 of 3 documents')
+    const clearButton = Array.from(
+      stickyHeader().querySelectorAll('button')
+    ).find((button) => button.textContent.includes('Clear selection'))
+    clearButton.click()
+    expect(documentListService.selected.size).toEqual(0)
+  })
 })
