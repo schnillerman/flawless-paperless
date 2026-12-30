@@ -432,7 +432,13 @@ export class AppFrameComponent
 
     const delta = currentScrollY - this.lastScrollY
 
-    if (currentScrollY <= 0 || delta < -SCROLL_THRESHOLD) {
+    // With the collapsing panel of the document list the search row only comes
+    // back at the top of the page, so that the pinned panel does not jump
+    const steady = document.documentElement.classList.contains(
+      'pngx-panel-collapsible'
+    )
+
+    if (currentScrollY <= 0 || (!steady && delta < -SCROLL_THRESHOLD)) {
       this.mobileSearchHidden.set(false)
     } else if (currentScrollY > SCROLL_THRESHOLD && delta > SCROLL_THRESHOLD) {
       this.mobileSearchHidden.set(true)

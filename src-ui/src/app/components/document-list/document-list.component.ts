@@ -477,6 +477,11 @@ export class DocumentListComponent
         ? filters.offsetTop + filters.offsetHeight + COLLAPSE_MARGIN
         : 0
     )
+    // Tells the app frame to leave the search row hidden while scrolled
+    document.documentElement.classList.toggle(
+      'pngx-panel-collapsible',
+      collapsible
+    )
     this.updateScrolledPast()
   }
 
@@ -549,6 +554,7 @@ export class DocumentListComponent
 
   ngOnDestroy() {
     this.resizeObserver?.disconnect()
+    document.documentElement.classList.remove('pngx-panel-collapsible')
     this.list.cancelPending()
     this.unsubscribeNotifier.next(this)
     this.unsubscribeNotifier.complete()
