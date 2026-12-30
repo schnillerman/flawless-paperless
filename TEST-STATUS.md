@@ -42,7 +42,7 @@ the change was tested by hand.
   - Before: A large light outline box stayed around the menu button and overlapped the logo.
   - Expected: No box after tapping; the button is as wide as its icon. With the keyboard the focus outline still shows.
 
-- [ ] **No gap of empty groups in the side menu (#23)**
+- [x] **No gap of empty groups in the side menu (#23)**
   - Where: side menu, without saved views in the sidebar and without open documents.
   - Before: A large gap between "Documents" and "Manage".
   - Expected: The gap is gone; with a saved view or an open document its group and heading appear.
