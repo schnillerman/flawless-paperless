@@ -1,4 +1,4 @@
-<pngx-page-header #pageHeader [title]="getTitle()" [class.pngx-toolbar-pinned]="filtersExpanded()" [style.--pngx-title-height.px]="titleHeight()">
+<pngx-page-header #pageHeader [title]="getTitle()" [class.pngx-toolbar-pinned]="filtersExpanded() && scrolledPast()" [style.--pngx-title-height.px]="titleHeight()">
   <div ngbDropdown class="btn-group flex-fill d-sm-none">
     <button class="btn btn-sm btn-outline-primary" id="dropdownSelectMobile" ngbDropdownToggle aria-label="Select" i18n-aria-label>
       <pngx-bs-icon name="text-indent-left"></pngx-bs-icon><div class="d-none d-sm-inline ms-1"><ng-container i18n>Select</ng-container></div>

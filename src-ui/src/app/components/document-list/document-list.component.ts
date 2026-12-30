@@ -84,7 +84,6 @@ const NAVBAR_HEIGHT = 64
 const MAX_HEADER_SHARE = 1 / 3
 // Extra offset so that no edge of the collapsed filters shows below the navbar
 const COLLAPSE_MARGIN = 8
-const SCROLL_THRESHOLD = 10
 // Space above the buttons of the page header while they are pinned
 const TOOLBAR_PADDING = 8
 
@@ -165,7 +164,6 @@ export class DocumentListComponent
   // Heights of the page header above and from its buttons on
   readonly titleHeight = signal(0)
   readonly toolbarHeight = signal(0)
-  private expandedScrollY = 0
   private resizeObserver: ResizeObserver
 
   get activeDisplayFields(): DisplayField[] {
@@ -506,7 +504,6 @@ export class DocumentListComponent
     const scrolledPast =
       !!this.collapsibleHeight() && anchor.getBoundingClientRect().top < limit
     this.scrolledPast.set(scrolledPast)
-    if (!scrolledPast) this.filtersExpanded.set(false)
   }
 
   private get filtersInUse(): boolean {
@@ -518,27 +515,10 @@ export class DocumentListComponent
     )
   }
 
-  private get toolbarDropdownOpen(): boolean {
-    return !!this.pageHeader.nativeElement.querySelector('.dropdown-menu.show')
-  }
-
+  // Once opened, the panel stays open until the handle closes it
   @HostListener('window:scroll')
   onWindowScroll(): void {
     this.updateScrolledPast()
-    if (
-      !this.filtersExpanded() ||
-      this.filtersInUse ||
-      this.toolbarDropdownOpen
-    ) {
-      return
-    }
-
-    // Collapse again when scrolling further down
-    if (window.scrollY - this.expandedScrollY > SCROLL_THRESHOLD) {
-      this.filtersExpanded.set(false)
-    } else {
-      this.expandedScrollY = Math.min(this.expandedScrollY, window.scrollY)
-    }
   }
 
   toggleFilters(): void {
@@ -547,7 +527,6 @@ export class DocumentListComponent
       ;(document.activeElement as HTMLElement)?.blur()
       this.filtersExpanded.set(false)
     } else {
-      this.expandedScrollY = window.scrollY
       this.filtersExpanded.set(true)
     }
   }
