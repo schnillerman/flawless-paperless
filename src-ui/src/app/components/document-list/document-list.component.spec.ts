@@ -1028,6 +1028,14 @@ describe('DocumentListComponent', () => {
       expect(collapsedHeight()).toEqual('0px')
     })
 
+    it('should always collapse the filters on phones', () => {
+      const width = window.innerWidth
+      setSize(window, 'innerWidth', 412)
+      render(1080)
+      expect(collapsedHeight()).toEqual('174px')
+      setSize(window, 'innerWidth', width)
+    })
+
     it('should collapse the filters on a phone in landscape', () => {
       render(400)
       expect(collapsedHeight()).toEqual('174px')

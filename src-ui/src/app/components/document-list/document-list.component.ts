@@ -82,6 +82,8 @@ import { SaveViewConfigDialogComponent } from './save-view-config-dialog/save-vi
 const NAVBAR_HEIGHT = 64
 // Largest share of the viewport height that navbar and full panel may take
 const MAX_HEADER_SHARE = 1 / 3
+// Phones in portrait always collapse, their header can stay just below the share
+const PHONE_MAX_WIDTH = 580
 // Extra offset so that no edge of the collapsed filters shows below the navbar
 const COLLAPSE_MARGIN = 8
 // Space above the buttons of the page header while they are pinned
@@ -460,6 +462,7 @@ export class DocumentListComponent
       NAVBAR_HEIGHT + panel.offsetHeight - (handle?.offsetHeight ?? 0)
     const filters = panel.querySelector<HTMLElement>('pngx-filter-editor')
     const collapsible =
+      window.innerWidth < PHONE_MAX_WIDTH ||
       header > document.documentElement.clientHeight * MAX_HEADER_SHARE
     // The search field is focused when the page opens, which would keep the
     // filters expanded
