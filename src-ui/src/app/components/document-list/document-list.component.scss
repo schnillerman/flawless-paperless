@@ -54,23 +54,50 @@ $paperless-card-breakpoints: (
   left: auto !important;
 }
 
-.sticky-top {
-  z-index: 990; // below main navbar
+.sticky-top,
+.pngx-toolbar-pinned {
   --pngx-panel-top: calc(7.5rem - 2px); // height of navbar + search row (mobile)
-  // On small screens the collapsed search and filters are moved above the top edge,
-  // which does not change the layout and so cannot trigger further scrolling
-  top: calc(var(--pngx-panel-top) - var(--pngx-collapsed-height, 0px));
-  transition: top 0.2s ease;
 
   @media (min-width: 580px) {
     --pngx-panel-top: 4.5em; // height of navbar
   }
 }
 
+.sticky-top {
+  z-index: 990; // below main navbar
+  // On small screens the collapsed search and filters are moved above the top edge,
+  // which does not change the layout and so cannot trigger further scrolling
+  top: calc(
+    var(--pngx-panel-top) - var(--pngx-collapsed-height, 0px) +
+      var(--pngx-toolbar-height, 0px)
+  );
+  transition: top 0.2s ease;
+}
+
+// While expanded, the buttons of the page header stay above the filters, the
+// title is moved above the top edge. Sticky positioning keeps the layout.
+.pngx-toolbar-pinned {
+  position: sticky;
+  top: calc(var(--pngx-panel-top) - var(--pngx-title-height, 0px));
+  z-index: 991; // above the filters
+}
+
+:host ::ng-deep .pngx-toolbar-pinned {
+  > .row {
+    background-color: var(--bs-body-bg);
+  }
+
+  // The page cannot scroll to the end of a long dropdown of a sticky element
+  .dropdown-menu {
+    max-height: calc(100dvh - var(--pngx-panel-top) - 4rem);
+    overflow-y: auto;
+  }
+}
+
 // Never keep a focused field or an open dropdown of the filters out of view
 :host ::ng-deep .sticky-top:has(pngx-filter-editor:focus-within),
 :host ::ng-deep .sticky-top:has(pngx-filter-editor .dropdown-menu.show) {
-  top: var(--pngx-panel-top);
+  top: calc(var(--pngx-panel-top) + var(--pngx-toolbar-height, 0px));
 }
 
 // Popper may place a dropdown above its toggle when the virtual keyboard
@@ -81,7 +108,8 @@ $paperless-card-breakpoints: (
 }
 
 @media (max-width: 579.98px) {
-  :host-context(main.mobile-search-hidden) .sticky-top {
+  :host-context(main.mobile-search-hidden) .sticky-top,
+  :host-context(main.mobile-search-hidden) .pngx-toolbar-pinned {
     --pngx-panel-top: calc(4rem - 2px); // height of navbar only when search is hidden
   }
 }

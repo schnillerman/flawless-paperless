@@ -1,4 +1,4 @@
-<pngx-page-header [title]="getTitle()">
+<pngx-page-header #pageHeader [title]="getTitle()" [class.pngx-toolbar-pinned]="filtersExpanded()" [style.--pngx-title-height.px]="titleHeight()">
   <div ngbDropdown class="btn-group flex-fill d-sm-none">
     <button class="btn btn-sm btn-outline-primary" id="dropdownSelectMobile" ngbDropdownToggle aria-label="Select" i18n-aria-label>
       <pngx-bs-icon name="text-indent-left"></pngx-bs-icon><div class="d-none d-sm-inline ms-1"><ng-container i18n>Select</ng-container></div>
@@ -117,7 +117,7 @@
 </pngx-page-header>
 
 <div #panelAnchor></div>
-<div #stickyPanel class="row sticky-top py-3 mt-n2 mt-md-n3 mb-2 bg-body rounded shadow-sm" [style.--pngx-collapsed-height.px]="isBulkEditing || filtersExpanded() ? 0 : collapsibleHeight()">
+<div #stickyPanel class="row sticky-top py-3 mt-n2 mt-md-n3 mb-2 bg-body rounded shadow-sm" [style.--pngx-collapsed-height.px]="isBulkEditing || filtersExpanded() ? 0 : collapsibleHeight()" [style.--pngx-toolbar-height.px]="filtersExpanded() ? toolbarHeight() : 0">
   <pngx-filter-editor [hidden]="isBulkEditing" [disabled]="isBulkEditing" [filterRules]="list.filterRules" (filterRulesChange)="onFilterRulesChange($event)" (resetFilterRules)="onFilterRulesReset($event)" [unmodifiedFilterRules]="unmodifiedFilterRules()" [selectionData]="list.selectionData" #filterEditor></pngx-filter-editor>
   <pngx-bulk-editor [hidden]="!isBulkEditing" [disabled]="!isBulkEditing"></pngx-bulk-editor>
   <div class="col-12 mt-3" tourAnchor="tour.documents">
@@ -147,17 +147,19 @@
             <pngx-bs-icon width="1em" height="1em" name="slash-circle" class="me-1"></pngx-bs-icon><small i18n>Clear selection</small>
           </button>
         }
-        @if (collapsibleHeight() && !isBulkEditing) {
-          <button type="button" id="toggleFilters" class="btn btn-sm btn-outline-primary ms-2" [class.invisible]="!scrolledPast()" (click)="toggleFilters()" [attr.aria-expanded]="filtersExpanded()" aria-label="Search and filters" i18n-aria-label title="Search and filters" i18n-title>
-            <pngx-bs-icon name="funnel"></pngx-bs-icon>
-          </button>
-        }
       </div>
       @if (list.collectionSize) {
         <ngb-pagination [pageSize]="list.pageSize" [collectionSize]="list.collectionSize" [(page)]="list.currentPage" [maxSize]="5"
         [rotate]="true" aria-label="Default pagination" size="sm"></ngb-pagination>
       }
     </div>
+    @if (collapsibleHeight() && !isBulkEditing) {
+      <button type="button" id="toggleFilters" class="btn btn-link d-block w-100 px-0 mb-n2" [class.invisible]="!scrolledPast()" (click)="toggleFilters()" [attr.aria-expanded]="filtersExpanded()" aria-label="Search and filters" i18n-aria-label title="Search and filters" i18n-title>
+        <svg class="d-block w-100" height="8" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true">
+          <polyline [attr.points]="filtersExpanded() ? '1,7 50,1 99,7' : '1,1 50,7 99,1'" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"></polyline>
+        </svg>
+      </button>
+    }
   </div>
 </div>
 

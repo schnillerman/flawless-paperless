@@ -1070,6 +1070,53 @@ describe('DocumentListComponent', () => {
       expect(collapsedHeight()).toEqual('174px')
     })
 
+    const pageHeader = (): HTMLElement =>
+      fixture.nativeElement.querySelector('pngx-page-header')
+
+    const expand = () => {
+      render(800)
+      scrollTo(500, -300)
+      toggleButton().click()
+      fixture.detectChanges()
+    }
+
+    const points = () =>
+      toggleButton().querySelector('polyline').getAttribute('points')
+
+    it('should point the handle down or up', () => {
+      render(800)
+      expect(points()).toEqual('1,1 50,7 99,1')
+      scrollTo(500, -300)
+      toggleButton().click()
+      fixture.detectChanges()
+      expect(points()).toEqual('1,7 50,1 99,7')
+    })
+
+    it('should pin the buttons of the page header while expanded', () => {
+      render(800)
+      expect(pageHeader().classList).not.toContain('pngx-toolbar-pinned')
+      scrollTo(500, -300)
+      toggleButton().click()
+      fixture.detectChanges()
+      expect(pageHeader().classList).toContain('pngx-toolbar-pinned')
+
+      toggleButton().click()
+      fixture.detectChanges()
+      expect(pageHeader().classList).not.toContain('pngx-toolbar-pinned')
+    })
+
+    it('should stay expanded while a page header dropdown is open', () => {
+      expand()
+      const menu = pageHeader().querySelector('.dropdown-menu')
+      menu.classList.add('show')
+      scrollTo(550, -350)
+      expect(collapsedHeight()).toEqual('0px')
+
+      menu.classList.remove('show')
+      scrollTo(600, -400)
+      expect(collapsedHeight()).toEqual('174px')
+    })
+
     it('should not offer the button while bulk editing', () => {
       render(800)
       component.toggleSelected(docs[0], new MouseEvent('click'))
