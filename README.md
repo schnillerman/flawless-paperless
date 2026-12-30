@@ -1,5 +1,7 @@
 # Flawless Paperless
 
+**[Upstream references](UPSTREAM.md):** the issues and pull requests of this fork and their upstream counterparts.
+
 A fork of [Paperless-ngx](https://github.com/paperless-ngx/paperless-ngx), based on its release v3.6.3.
 
 - **Changes of this fork** (planned work is in the
