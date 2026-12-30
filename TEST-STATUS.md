@@ -3,27 +3,27 @@
 One entry per change of this fork: where to check it, the behavior before and the expected result. A ticked box means
 the change was tested by hand.
 
-- [ ] **Filtered document count and "Reset filters" stay visible (#3)**
+- [x] **Filtered document count and "Reset filters" stay visible (#3)**
   - Where: Documents page, set a filter (for example a tag), then scroll down. Also check with a narrow window or a phone.
   - Before: "N documents (filtered)" and "Reset filters" scrolled away with the documents.
   - Expected: Both stay below the filter bar while only the list scrolls; "Reset filters" resets the filter.
 
-- [ ] **Document count without a filter stays visible (#4)**
+- [x] **Document count without a filter stays visible (#4)**
   - Where: Documents page without any filter, scroll down. Also check with a narrow window or a phone.
   - Before: "N documents" scrolled away with the documents.
   - Expected: It stays below the filter bar while only the list scrolls.
 
-- [ ] **Selection count and "Clear selection" stay visible (#5)**
+- [x] **Selection count and "Clear selection" stay visible (#5)**
   - Where: Documents page, select one or more documents, scroll down.
   - Before: "Selected n of N documents" and "Clear selection" scrolled away while the bulk edit bar stayed.
   - Expected: Both stay below the bulk edit bar; "Clear selection" clears the selection.
 
-- [ ] **Page numbers stay visible (#6)**
+- [x] **Page numbers stay visible (#6)**
   - Where: Documents page with more than one page of results, scroll down and click a page number. Repeat with a narrow window or a phone.
   - Before: The page numbers above the list scrolled away with the documents.
   - Expected: They stay below the filter or bulk edit bar, on narrow screens on their own line under the count, and switch pages from any scroll position.
 
-- [ ] **Document count and page numbers only once (#7)**
+- [x] **Document count and page numbers only once (#7)**
   - Where: Documents page with more than 15 documents on one page, scroll to the end of the list.
   - Before: The count and the page numbers were repeated below the last document.
   - Expected: There is no second row at the end; the row below the filter bar is still visible there.
@@ -32,7 +32,7 @@ the change was tested by hand.
   - Before: The application always opened the dashboard.
   - Expected: It opens the Documents page. With "Dashboard" (the default) it opens the dashboard; the logo and the sidebar links are unchanged.
 
-- [ ] **Fork version in the sidebar (#20)**
+- [x] **Fork version in the sidebar (#20)**
   - Where: any page, bottom of the sidebar.
   - Before: Only the upstream version was shown.
   - Expected: "Paperless-ngx v3.6.3 #flawless.1.0." followed by the commit of the build.
