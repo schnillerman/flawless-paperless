@@ -153,7 +153,6 @@ export class DocumentListComponent
   @ViewChild('stickyPanel')
   private stickyPanel: ElementRef<HTMLElement>
 
-  private readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef)
 
   // Height that collapses on scroll, 0 if the screen is large enough
   readonly collapsibleHeight = signal(0)
