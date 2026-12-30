@@ -4,6 +4,11 @@
 
 A fork of [Paperless-ngx](https://github.com/paperless-ngx/paperless-ngx), based on its release v3.6.3.
 
+**Backward compatible with Paperless-ngx:** this fork stays backward compatible with upstream, and every change is
+checked for it. It has the same API, database schema and environment variables as v3.6.3 and adds no migration:
+apps and API clients work as before, and you can switch from the official image to this one and back without a
+data step.
+
 - **Changes of this fork** (planned work is in the
   [issues](https://github.com/schnillerman/flawless-paperless/issues)):
   - The row with the document count, "Reset filters", "Clear selection" and the page numbers stays visible on the
