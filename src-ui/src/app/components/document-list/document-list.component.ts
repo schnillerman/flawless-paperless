@@ -85,6 +85,8 @@ const MAX_HEADER_SHARE = 1 / 3
 // Extra offset so that no edge of the collapsed filters shows below the navbar
 const COLLAPSE_MARGIN = 8
 const SCROLL_THRESHOLD = 10
+// Space above the buttons of the page header while they are pinned
+const TOOLBAR_PADDING = 8
 
 @Component({
   selector: 'pngx-document-list',
@@ -147,6 +149,9 @@ export class DocumentListComponent
 
   @ViewChildren(SortableDirective) headers: QueryList<SortableDirective>
 
+  @ViewChild('pageHeader', { read: ElementRef })
+  private pageHeader: ElementRef<HTMLElement>
+
   @ViewChild('panelAnchor')
   private panelAnchor: ElementRef<HTMLElement>
 
@@ -157,6 +162,9 @@ export class DocumentListComponent
   readonly collapsibleHeight = signal(0)
   readonly filtersExpanded = signal(false)
   readonly scrolledPast = signal(false)
+  // Heights of the page header above and from its buttons on
+  readonly titleHeight = signal(0)
+  readonly toolbarHeight = signal(0)
   private expandedScrollY = 0
   private resizeObserver: ResizeObserver
 
@@ -440,13 +448,18 @@ export class DocumentListComponent
   // Collapse only if navbar and full panel take too much of the viewport height
   @HostListener('window:resize')
   updateCollapsibleHeight(): void {
+    this.updateToolbarHeight()
+
     // The filters are hidden while bulk editing, keep the previous value
     if (this.isBulkEditing) return
 
     const panel = this.stickyPanel?.nativeElement
     if (!panel?.offsetHeight) return
 
-    const header = NAVBAR_HEIGHT + panel.offsetHeight
+    // Without the handle, which only exists while collapsible
+    const handle = panel.querySelector<HTMLElement>('#toggleFilters')
+    const header =
+      NAVBAR_HEIGHT + panel.offsetHeight - (handle?.offsetHeight ?? 0)
     const filters = panel.querySelector<HTMLElement>('pngx-filter-editor')
     const collapsible =
       header > document.documentElement.clientHeight * MAX_HEADER_SHARE
@@ -467,12 +480,26 @@ export class DocumentListComponent
     this.updateScrolledPast()
   }
 
+  private updateToolbarHeight(): void {
+    const header = this.pageHeader?.nativeElement
+    const toolbar = header?.querySelector('.btn-toolbar')
+    if (!toolbar) return
+
+    const { top, bottom } = header.getBoundingClientRect()
+    const height =
+      bottom - toolbar.getBoundingClientRect().top + TOOLBAR_PADDING
+    this.toolbarHeight.set(height)
+    this.titleHeight.set(Math.max(bottom - top - height, 0))
+  }
+
   private updateScrolledPast(): void {
     const anchor = this.panelAnchor?.nativeElement
+    // Once expanded, keep the pinned elements until they are back in place
+    const limit = this.filtersExpanded()
+      ? NAVBAR_HEIGHT + this.toolbarHeight()
+      : NAVBAR_HEIGHT - this.collapsibleHeight() / 2
     const scrolledPast =
-      !!this.collapsibleHeight() &&
-      anchor.getBoundingClientRect().top <
-        NAVBAR_HEIGHT - this.collapsibleHeight() / 2
+      !!this.collapsibleHeight() && anchor.getBoundingClientRect().top < limit
     this.scrolledPast.set(scrolledPast)
     if (!scrolledPast) this.filtersExpanded.set(false)
   }
@@ -486,10 +513,20 @@ export class DocumentListComponent
     )
   }
 
+  private get toolbarDropdownOpen(): boolean {
+    return !!this.pageHeader.nativeElement.querySelector('.dropdown-menu.show')
+  }
+
   @HostListener('window:scroll')
   onWindowScroll(): void {
     this.updateScrolledPast()
-    if (!this.filtersExpanded() || this.filtersInUse) return
+    if (
+      !this.filtersExpanded() ||
+      this.filtersInUse ||
+      this.toolbarDropdownOpen
+    ) {
+      return
+    }
 
     // Collapse again when scrolling further down
     if (window.scrollY - this.expandedScrollY > SCROLL_THRESHOLD) {

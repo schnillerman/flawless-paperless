@@ -16,7 +16,8 @@ A fork of [Paperless-ngx](https://github.com/paperless-ngx/paperless-ngx), based
     ([#23](https://github.com/schnillerman/flawless-paperless/issues/23)).
   - Settings: the "Reset" button of the theme color stays on screen
     ([#24](https://github.com/schnillerman/flawless-paperless/issues/24)).
-  - Small screens: search and filters of the document list collapse while scrolling and open again with a button
+  - Small screens: search and filters of the document list collapse while scrolling and open again, with the button
+    row above them, by a wide chevron
     ([#25](https://github.com/schnillerman/flawless-paperless/issues/25)).
 - **Test status:** [TEST-STATUS.md](TEST-STATUS.md)
 - **Image:** `ghcr.io/schnillerman/flawless-paperless:main`
