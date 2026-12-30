@@ -586,6 +586,11 @@ main {
     justify-self: start;
   }
 
+  // The open menu is also shown by a background, as a pressed button
+  .navbar-toggler[aria-expanded="true"] {
+    background-color: rgba(255, 255, 255, 0.2);
+  }
+
   .navbar-toggler:focus:not(:focus-visible) {
     box-shadow: none;
   }
