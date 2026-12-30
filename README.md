@@ -14,6 +14,8 @@ A fork of [Paperless-ngx](https://github.com/paperless-ngx/paperless-ngx), based
     ([#22](https://github.com/schnillerman/flawless-paperless/issues/22)).
   - Side menu: empty groups take no room
     ([#23](https://github.com/schnillerman/flawless-paperless/issues/23)).
+  - Settings: the "Reset" button of the theme color stays on screen
+    ([#24](https://github.com/schnillerman/flawless-paperless/issues/24)).
 - **Test status:** [TEST-STATUS.md](TEST-STATUS.md)
 - **Image:** `ghcr.io/schnillerman/flawless-paperless:main`
 
