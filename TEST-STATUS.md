@@ -36,3 +36,8 @@ the change was tested by hand.
   - Where: any page, bottom of the sidebar.
   - Before: Only the upstream version was shown.
   - Expected: "Paperless-ngx v3.6.3 #flawless.1.0." followed by the commit of the build.
+
+- [ ] **Menu button without a large outline (#22)**
+  - Where: phone (narrow window), tap the menu button at the top left.
+  - Before: A large light outline box stayed around the menu button and overlapped the logo.
+  - Expected: No box after tapping; the button is as wide as its icon. With the keyboard the focus outline still shows.

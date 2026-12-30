@@ -10,6 +10,8 @@ A fork of [Paperless-ngx](https://github.com/paperless-ngx/paperless-ngx), based
   - Settings, General: the start page can be the Documents page instead of the dashboard
     ([#1](https://github.com/schnillerman/flawless-paperless/issues/1)).
   - The sidebar shows the fork version and commit next to the upstream version.
+  - Phones: no large focus outline around the menu button
+    ([#22](https://github.com/schnillerman/flawless-paperless/issues/22)).
 - **Test status:** [TEST-STATUS.md](TEST-STATUS.md)
 - **Image:** `ghcr.io/schnillerman/flawless-paperless:main`
 
