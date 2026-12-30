@@ -20,6 +20,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
       - name: Check the tag
         env:
           TAG: ${{ inputs.tag }}
@@ -35,7 +36,8 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      # The same image as built and tested for this commit gets the release name ("+" is not allowed in image tags)
+      # Only commits that change the image build one (paths of publish-image.yml): release the newest of them.
+      # Its image gets the release name ("+" is not allowed in image tags)
       - name: Name the image and create the release
         env:
           TAG: ${{ inputs.tag }}
@@ -43,7 +45,9 @@ jobs:
         run: |
           set -e
           image="ghcr.io/${GITHUB_REPOSITORY,,}"
-          docker buildx imagetools create -t "$image:${TAG//+/-}" "$image:${GITHUB_SHA:0:8}"
+          sha=$(git log -1 --first-parent --format=%H -- src src-ui docker/rootfs Dockerfile .dockerignore \
+            pyproject.toml uv.lock .github/workflows/publish-image.yml)
+          docker buildx imagetools create -t "$image:${TAG//+/-}" "$image:${sha:0:8}"
           notes=".github/release-notes/$TAG.md"
           if [ -f "$notes" ]; then set -- --notes-file "$notes"; else set -- --generate-notes; fi
-          gh release create "$TAG" --target "$GITHUB_SHA" --title "$TAG" "$@"
+          gh release create "$TAG" --target "$sha" --title "$TAG" "$@"
