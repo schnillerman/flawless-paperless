@@ -51,3 +51,8 @@ the change was tested by hand.
   - Where: Settings, General, Appearance, "Theme Color", on a phone with a German interface.
   - Before: The button ran past the right edge and wrapped.
   - Expected: The button is on one line, completely on screen, next to the color field.
+
+- [ ] **Search and filters collapse on small screens (#25)**
+  - Where: Documents page on a phone with large or small cards, scroll down, then tap the funnel button next to the document count. Open a filter dropdown and type a search. Repeat in landscape and on a laptop.
+  - Before: Search and filters stayed on screen, and left little room for documents.
+  - Expected: Search and filters scroll away; count, "Reset filters" and page numbers stay. The button shows them again without scrolling up and hides them; scrolling further down also hides them. It applies where the top bar and the full panel take more than a third of the screen height (phones, also in landscape); other screens look as before, without the button.

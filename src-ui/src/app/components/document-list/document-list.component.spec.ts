@@ -981,6 +981,103 @@ describe('DocumentListComponent', () => {
     fixture.detectChanges()
     expect(stickyHeader().querySelector('ngb-pagination')).not.toBeNull()
   })
+  describe('collapsing filters', () => {
+    const setSize = (element: Element, property: string, value: number) =>
+      Object.defineProperty(element, property, { configurable: true, value })
+
+    const scrollTo = (scrollY: number, anchorTop: number) => {
+      setSize(window, 'scrollY', scrollY)
+      const anchor = stickyHeader().previousElementSibling
+      jest
+        .spyOn(anchor, 'getBoundingClientRect')
+        .mockReturnValue({ top: anchorTop } as DOMRect)
+      window.dispatchEvent(new Event('scroll'))
+      fixture.detectChanges()
+    }
+
+    const render = (viewportHeight: number) => {
+      jest.spyOn(documentListService, 'documents', 'get').mockReturnValue(docs)
+      jest
+        .spyOn(documentListService, 'collectionSize', 'get')
+        .mockReturnValue(docs.length)
+      fixture.detectChanges()
+      finishLoading()
+      const filters = stickyHeader().querySelector('pngx-filter-editor')
+      setSize(document.documentElement, 'clientHeight', viewportHeight)
+      setSize(stickyHeader(), 'offsetHeight', 270)
+      setSize(filters, 'offsetTop', 16)
+      setSize(filters, 'offsetHeight', 150)
+      component.updateCollapsibleHeight()
+      fixture.detectChanges()
+    }
+
+    const toggleButton = (): HTMLButtonElement =>
+      stickyHeader().querySelector('#toggleFilters')
+
+    const collapsedHeight = () =>
+      stickyHeader().style.getPropertyValue('--pngx-collapsed-height')
+
+    afterEach(() => {
+      delete (document.documentElement as any).clientHeight
+      setSize(window, 'scrollY', 0)
+    })
+
+    it('should keep the filters if the header takes at most a third', () => {
+      render(1080)
+      expect(toggleButton()).toBeNull()
+      expect(collapsedHeight()).toEqual('0px')
+    })
+
+    it('should collapse the filters on a phone in landscape', () => {
+      render(400)
+      expect(collapsedHeight()).toEqual('174px')
+    })
+
+    it('should release the focus of the search field when collapsing', () => {
+      render(1080)
+      const input: HTMLInputElement = stickyHeader().querySelector(
+        'pngx-filter-editor input'
+      )
+      input.focus()
+      render(800)
+      expect(document.activeElement).not.toBe(input)
+    })
+
+    it('should collapse the filters on small screens and toggle them', () => {
+      render(800)
+      expect(collapsedHeight()).toEqual('174px')
+      expect(toggleButton().classList).toContain('invisible')
+      scrollTo(500, -300)
+      expect(toggleButton().classList).not.toContain('invisible')
+
+      toggleButton().click()
+      fixture.detectChanges()
+      expect(collapsedHeight()).toEqual('0px')
+      expect(toggleButton().getAttribute('aria-expanded')).toEqual('true')
+
+      toggleButton().click()
+      fixture.detectChanges()
+      expect(collapsedHeight()).toEqual('174px')
+    })
+
+    it('should collapse the filters again on further scrolling', () => {
+      render(800)
+      scrollTo(500, -300)
+      toggleButton().click()
+      scrollTo(505, -305)
+      expect(collapsedHeight()).toEqual('0px')
+      scrollTo(550, -350)
+      expect(collapsedHeight()).toEqual('174px')
+    })
+
+    it('should not offer the button while bulk editing', () => {
+      render(800)
+      component.toggleSelected(docs[0], new MouseEvent('click'))
+      fixture.detectChanges()
+      expect(toggleButton()).toBeNull()
+      expect(collapsedHeight()).toEqual('0px')
+    })
+  })
   it('should show the document count and page numbers only once', () => {
     const manyDocs = Array.from({ length: 20 }, (_, i) => ({
       ...docs[0],
