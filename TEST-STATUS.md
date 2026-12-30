@@ -27,7 +27,7 @@ the change was tested by hand.
   - Where: Documents page with more than 15 documents on one page, scroll to the end of the list.
   - Before: The count and the page numbers were repeated below the last document.
   - Expected: There is no second row at the end; the row below the filter bar is still visible there.
-- [ ] **Start page setting (#1)**
+- [x] **Start page setting (#1)**
   - Where: Settings, General, Appearance, "Start page": choose "Documents", save, then open the root address of the application (without "/dashboard").
   - Before: The application always opened the dashboard.
   - Expected: It opens the Documents page. With "Dashboard" (the default) it opens the dashboard; the logo and the sidebar links are unchanged.
@@ -37,7 +37,7 @@ the change was tested by hand.
   - Before: Only the upstream version was shown.
   - Expected: "Paperless-ngx v3.6.3 #flawless.1.0." followed by the commit of the build.
 
-- [ ] **Menu button without a large outline (#22)**
+- [x] **Menu button without a large outline (#22)**
   - Where: phone (narrow window), tap the menu button at the top left.
   - Before: A large light outline box stayed around the menu button and overlapped the logo.
   - Expected: No box after tapping; the button is as wide as its icon. With the keyboard the focus outline still shows.
@@ -47,7 +47,7 @@ the change was tested by hand.
   - Before: A large gap between "Documents" and "Manage".
   - Expected: The gap is gone; with a saved view or an open document its group and heading appear.
 
-- [ ] **"Reset" button of the theme color stays on screen (#24)**
+- [x] **"Reset" button of the theme color stays on screen (#24)**
   - Where: Settings, General, Appearance, "Theme Color", on a phone with a German interface.
   - Before: The button ran past the right edge and wrapped.
   - Expected: The button is on one line, completely on screen, next to the color field.
