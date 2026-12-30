@@ -1,7 +1,11 @@
 import { HiddenTagsBadgeComponent } from 'src/app/components/common/hidden-tags-badge/hidden-tags-badge.component'
 import { AsyncPipe, NgClass } from '@angular/common'
 import {
+  afterEveryRender,
+  AfterViewInit,
   Component,
+  ElementRef,
+  HostListener,
   inject,
   OnDestroy,
   OnInit,
@@ -74,6 +78,12 @@ import { DocumentCardSmallComponent } from './document-card-small/document-card-
 import { FilterEditorComponent } from './filter-editor/filter-editor.component'
 import { SaveViewConfigDialogComponent } from './save-view-config-dialog/save-view-config-dialog.component'
 
+// Height of the navbar once the page is scrolled
+const NAVBAR_HEIGHT = 64
+// Extra offset so that no edge of the collapsed filters shows below the navbar
+const COLLAPSE_MARGIN = 8
+const SCROLL_THRESHOLD = 10
+
 @Component({
   selector: 'pngx-document-list',
   templateUrl: './document-list.component.html',
@@ -111,7 +121,7 @@ import { SaveViewConfigDialogComponent } from './save-view-config-dialog/save-vi
 })
 export class DocumentListComponent
   extends ComponentWithPermissions
-  implements OnInit, OnDestroy
+  implements OnInit, AfterViewInit, OnDestroy
 {
   list = inject(DocumentListViewService)
   savedViewService = inject(SavedViewService)
@@ -134,6 +144,21 @@ export class DocumentListComponent
   private filterEditor: FilterEditorComponent
 
   @ViewChildren(SortableDirective) headers: QueryList<SortableDirective>
+
+  @ViewChild('panelAnchor')
+  private panelAnchor: ElementRef<HTMLElement>
+
+  @ViewChild('stickyPanel')
+  private stickyPanel: ElementRef<HTMLElement>
+
+  private readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef)
+
+  // Height that collapses on scroll, 0 if the screen is large enough
+  readonly collapsibleHeight = signal(0)
+  readonly filtersExpanded = signal(false)
+  readonly scrolledPast = signal(false)
+  private expandedScrollY = 0
+  private resizeObserver: ResizeObserver
 
   get activeDisplayFields(): DisplayField[] {
     return this.list.displayFields
@@ -398,7 +423,91 @@ export class DocumentListComponent
       })
   }
 
+  constructor() {
+    super()
+    afterEveryRender(() => this.updateCollapsibleHeight())
+  }
+
+  ngAfterViewInit(): void {
+    // Also catches size changes without a render, e.g. loaded thumbnails
+    this.resizeObserver = new ResizeObserver(() =>
+      this.updateCollapsibleHeight()
+    )
+    this.resizeObserver.observe(document.body)
+    this.resizeObserver.observe(this.stickyPanel.nativeElement)
+  }
+
+  // Collapse only if the full panel leaves less than two rows of documents
+  @HostListener('window:resize')
+  updateCollapsibleHeight(): void {
+    // The filters are hidden while bulk editing, keep the previous value
+    if (this.isBulkEditing) return
+
+    const panel = this.stickyPanel?.nativeElement
+    const item = this.elementRef.nativeElement.querySelector<HTMLElement>(
+      'pngx-document-card-small, pngx-document-card-large, tbody tr'
+    )
+    const row = (
+      item?.tagName === 'TR' ? item : item?.firstElementChild
+    ) as HTMLElement
+    if (!panel || !row?.offsetHeight) return
+
+    const available =
+      document.documentElement.clientHeight - NAVBAR_HEIGHT - panel.offsetHeight
+    const filters = panel.querySelector<HTMLElement>('pngx-filter-editor')
+    this.collapsibleHeight.set(
+      available < 2 * row.offsetHeight
+        ? filters.offsetTop + filters.offsetHeight + COLLAPSE_MARGIN
+        : 0
+    )
+    this.updateScrolledPast()
+  }
+
+  private updateScrolledPast(): void {
+    const anchor = this.panelAnchor?.nativeElement
+    const scrolledPast =
+      !!this.collapsibleHeight() &&
+      anchor.getBoundingClientRect().top <
+        NAVBAR_HEIGHT - this.collapsibleHeight() / 2
+    this.scrolledPast.set(scrolledPast)
+    if (!scrolledPast) this.filtersExpanded.set(false)
+  }
+
+  private get filtersInUse(): boolean {
+    const filters =
+      this.stickyPanel.nativeElement.querySelector('pngx-filter-editor')
+    return (
+      filters.contains(document.activeElement) ||
+      !!filters.querySelector('.dropdown-menu.show')
+    )
+  }
+
+  @HostListener('window:scroll')
+  onWindowScroll(): void {
+    this.updateScrolledPast()
+    if (!this.filtersExpanded() || this.filtersInUse) return
+
+    // Collapse again when scrolling further down
+    if (window.scrollY - this.expandedScrollY > SCROLL_THRESHOLD) {
+      this.filtersExpanded.set(false)
+    } else {
+      this.expandedScrollY = Math.min(this.expandedScrollY, window.scrollY)
+    }
+  }
+
+  toggleFilters(): void {
+    if (this.filtersExpanded() || this.filtersInUse) {
+      // A focused field would keep the filters expanded
+      ;(document.activeElement as HTMLElement)?.blur()
+      this.filtersExpanded.set(false)
+    } else {
+      this.expandedScrollY = window.scrollY
+      this.filtersExpanded.set(true)
+    }
+  }
+
   ngOnDestroy() {
+    this.resizeObserver?.disconnect()
     this.list.cancelPending()
     this.unsubscribeNotifier.next(this)
     this.unsubscribeNotifier.complete()

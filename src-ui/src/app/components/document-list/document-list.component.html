@@ -116,7 +116,8 @@
 
 </pngx-page-header>
 
-<div class="row sticky-top py-3 mt-n2 mt-md-n3 mb-2 bg-body rounded shadow-sm">
+<div #panelAnchor></div>
+<div #stickyPanel class="row sticky-top py-3 mt-n2 mt-md-n3 mb-2 bg-body rounded shadow-sm" [style.--pngx-collapsed-height.px]="isBulkEditing || filtersExpanded() ? 0 : collapsibleHeight()">
   <pngx-filter-editor [hidden]="isBulkEditing" [disabled]="isBulkEditing" [filterRules]="list.filterRules" (filterRulesChange)="onFilterRulesChange($event)" (resetFilterRules)="onFilterRulesReset($event)" [unmodifiedFilterRules]="unmodifiedFilterRules()" [selectionData]="list.selectionData" #filterEditor></pngx-filter-editor>
   <pngx-bulk-editor [hidden]="!isBulkEditing" [disabled]="!isBulkEditing"></pngx-bulk-editor>
   <div class="col-12 mt-3" tourAnchor="tour.documents">
@@ -144,6 +145,11 @@
         @if (!list.isReloading && list.hasSelection) {
           <button class="btn btn-link py-0" (click)="list.selectNone()">
             <pngx-bs-icon width="1em" height="1em" name="slash-circle" class="me-1"></pngx-bs-icon><small i18n>Clear selection</small>
+          </button>
+        }
+        @if (collapsibleHeight() && !isBulkEditing) {
+          <button type="button" id="toggleFilters" class="btn btn-sm btn-outline-primary ms-2" [class.invisible]="!scrolledPast()" (click)="toggleFilters()" [attr.aria-expanded]="filtersExpanded()" aria-label="Search and filters" i18n-aria-label title="Search and filters" i18n-title>
+            <pngx-bs-icon name="funnel"></pngx-bs-icon>
           </button>
         }
       </div>
