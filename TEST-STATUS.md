@@ -52,7 +52,7 @@ the change was tested by hand.
   - Before: The button ran past the right edge and wrapped.
   - Expected: The button is on one line, completely on screen, next to the color field.
 
-- [ ] **Search and filters collapse on small screens (#25)**
+- [x] **Search and filters collapse on small screens (#25)**
   - Where: Documents page on a phone with large or small cards, scroll down, then tap the short chevron centered below the page numbers. With the filters shown, scroll up and watch the area below the top bar. Open a filter dropdown and type a search, then open "Show", "Sort" and the saved views above the search. Repeat in landscape and on a laptop.
   - Before: Search and filters stayed on screen, and left little room for documents.
   - Expected: Search and filters scroll away; count, "Reset filters" and page numbers stay. The chevron (pointing down, then up) shows them again without scrolling up, together with the button row above (select, show, view mode, sort, saved views), and hides them; scrolling further down also hides them, but not while one of these dropdowns is open. It applies where the top bar and the full panel take more than a third of the screen height (phones, also in landscape); other screens look as before, without the chevron. The chevron is centered and about as wide as two header buttons; the title "Documents" never shows through below the top bar while its search row comes back.
@@ -61,3 +61,4 @@ the change was tested by hand.
   - Where: Settings, General, Appearance, "Start page": "Documents"; then tap the logo in the top bar.
   - Before: The logo always opened the dashboard.
   - Expected: It opens the Documents page; with "Dashboard" it opens the dashboard. The menu entry "Dashboard" is unchanged.
+- [x] **Menu button shows whether the menu is open (#38)**
