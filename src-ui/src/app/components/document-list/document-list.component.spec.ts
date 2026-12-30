@@ -1096,6 +1096,26 @@ describe('DocumentListComponent', () => {
     const points = () =>
       toggleButton().querySelector('polyline').getAttribute('points')
 
+    it('should collapse as soon as scrolling starts', () => {
+      const scroll = jest.spyOn(window, 'scrollTo').mockImplementation()
+      render(800)
+      scrollTo(10, 250)
+      // 10 + 250 - 64 (navbar) + 174 (collapsible height)
+      expect(scroll).toHaveBeenCalledWith({ top: 370, behavior: 'smooth' })
+      scrollTo(20, 240)
+      expect(scroll).toHaveBeenCalledTimes(1)
+    })
+
+    it('should wait for the finger to be lifted before collapsing', () => {
+      const scroll = jest.spyOn(window, 'scrollTo').mockImplementation()
+      render(800)
+      window.dispatchEvent(new Event('touchstart'))
+      scrollTo(10, 250)
+      expect(scroll).not.toHaveBeenCalled()
+      window.dispatchEvent(new Event('touchend'))
+      expect(scroll).toHaveBeenCalledTimes(1)
+    })
+
     it('should point the handle down or up', () => {
       render(800)
       expect(points()).toEqual('1,1 50,7 99,1')

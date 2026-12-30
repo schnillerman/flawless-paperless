@@ -167,6 +167,9 @@ export class DocumentListComponent
   readonly titleHeight = signal(0)
   readonly toolbarHeight = signal(0)
   private resizeObserver: ResizeObserver
+  private lastScrollY = 0
+  private touching = false
+  private collapsePending = false
 
   get activeDisplayFields(): DisplayField[] {
     return this.list.displayFields
@@ -521,7 +524,49 @@ export class DocumentListComponent
   // Once opened, the panel stays open until the handle closes it
   @HostListener('window:scroll')
   onWindowScroll(): void {
+    const leftTop = this.lastScrollY <= 0 && window.scrollY > 0
+    this.lastScrollY = window.scrollY
+    this.collapsePending ||= leftTop
+    // A finger on the screen would cancel the scrolling, wait until it is lifted
+    if (!this.touching) this.scrollToCollapsed()
     this.updateScrolledPast()
+  }
+
+  @HostListener('window:touchstart')
+  onTouchStart(): void {
+    this.touching = true
+  }
+
+  @HostListener('window:touchend')
+  @HostListener('window:touchcancel')
+  onTouchEnd(): void {
+    this.touching = false
+    this.scrollToCollapsed()
+  }
+
+  // The first scroll down from the top moves on to the collapsed state, so that
+  // view buttons, search and filters leave together and the handle appears
+  private scrollToCollapsed(): void {
+    if (!this.collapsePending) return
+    this.collapsePending = false
+    const anchor = this.panelAnchor?.nativeElement
+    if (
+      !anchor ||
+      !this.collapsibleHeight() ||
+      this.filtersExpanded() ||
+      this.isBulkEditing ||
+      this.filtersInUse ||
+      this.pageHeader.nativeElement.querySelector('.dropdown-menu.show')
+    )
+      return
+    const top =
+      window.scrollY +
+      anchor.getBoundingClientRect().top -
+      NAVBAR_HEIGHT +
+      this.collapsibleHeight()
+    if (window.scrollY > 0 && window.scrollY < top) {
+      window.scrollTo({ top, behavior: 'smooth' })
+    }
   }
 
   toggleFilters(): void {
