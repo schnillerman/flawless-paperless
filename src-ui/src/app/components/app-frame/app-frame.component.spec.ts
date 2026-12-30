@@ -545,7 +545,7 @@ describe('AppFrameComponent', () => {
     Object.defineProperty(globalThis, 'innerWidth', {
       value: 767,
     })
-    document.documentElement.classList.add('pngx-panel-collapsible')
+    globalThis.document.documentElement.classList.add('pngx-panel-collapsible')
 
     component.ngOnInit()
 
@@ -562,7 +562,9 @@ describe('AppFrameComponent', () => {
       expect(component.mobileSearchHidden()).toBe(hidden)
     }
 
-    document.documentElement.classList.remove('pngx-panel-collapsible')
+    globalThis.document.documentElement.classList.remove(
+      'pngx-panel-collapsible'
+    )
   })
 
   it('should keep mobile search visible on desktop scroll or resize', () => {
