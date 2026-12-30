@@ -1025,11 +1025,19 @@ describe('DocumentListComponent', () => {
 
     afterEach(() => {
       delete (document.documentElement as any).clientHeight
+      delete (document.documentElement as any).clientWidth
       setSize(window, 'scrollY', 0)
     })
 
     it('should keep the filters if two rows of documents fit', () => {
       render(1080)
+      expect(toggleButton()).toBeNull()
+      expect(collapsedHeight()).toEqual('0px')
+    })
+
+    it('should keep the filters on wide screens', () => {
+      setSize(document.documentElement, 'clientWidth', 1366)
+      render(650)
       expect(toggleButton()).toBeNull()
       expect(collapsedHeight()).toEqual('0px')
     })
