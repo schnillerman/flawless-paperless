@@ -1108,6 +1108,7 @@ describe('DocumentListComponent', () => {
 
     it('should wait for the finger to be lifted before collapsing', () => {
       const scroll = jest.spyOn(window, 'scrollTo').mockImplementation()
+      scroll.mockClear() // the spy of the previous test is reused
       render(800)
       window.dispatchEvent(new Event('touchstart'))
       scrollTo(10, 250)
