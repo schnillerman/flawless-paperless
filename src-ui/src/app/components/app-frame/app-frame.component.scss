@@ -29,7 +29,7 @@
     max-width: calc(100% - 55px)
   }
 
-  .nav-group:not(:has(.app-link)) .sidebar-heading {
+  .nav-group:not(:has(.app-link)) {
     display: none !important;
   }
 

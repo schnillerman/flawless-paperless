@@ -12,6 +12,8 @@ A fork of [Paperless-ngx](https://github.com/paperless-ngx/paperless-ngx), based
   - The sidebar shows the fork version and commit next to the upstream version.
   - Phones: no large focus outline around the menu button
     ([#22](https://github.com/schnillerman/flawless-paperless/issues/22)).
+  - Side menu: empty groups take no room
+    ([#23](https://github.com/schnillerman/flawless-paperless/issues/23)).
 - **Test status:** [TEST-STATUS.md](TEST-STATUS.md)
 - **Image:** `ghcr.io/schnillerman/flawless-paperless:main`
 
