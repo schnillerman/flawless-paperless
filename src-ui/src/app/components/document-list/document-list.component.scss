@@ -74,17 +74,34 @@ $paperless-card-breakpoints: (
   transition: top 0.2s ease;
 }
 
+// The handle is at most as wide as two of the header buttons on a phone
+#toggleFilters {
+  width: 180px;
+  max-width: 100%;
+}
+
 // While expanded, the buttons of the page header stay above the filters, the
 // title is moved above the top edge. Sticky positioning keeps the layout.
 .pngx-toolbar-pinned {
   position: sticky;
   top: calc(var(--pngx-panel-top) - var(--pngx-title-height, 0px));
   z-index: 991; // above the filters
+  // Move with the search row of the navbar and with the filters below. An
+  // immediate jump would leave the title below the still short navbar.
+  transition: top 0.2s ease;
 }
 
 :host ::ng-deep .pngx-toolbar-pinned {
   > .row {
     background-color: var(--bs-body-bg);
+  }
+
+  // The title is on its own line here, behind the navbar. Never let it show
+  // while the height of the navbar changes.
+  @media (max-width: 767.98px) {
+    > .row > .col-md {
+      visibility: hidden;
+    }
   }
 
   // The page cannot scroll to the end of a long dropdown of a sticky element
