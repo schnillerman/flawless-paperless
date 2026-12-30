@@ -21,6 +21,9 @@ A fork of [Paperless-ngx](https://github.com/paperless-ngx/paperless-ngx), based
   - Small screens: search and filters of the document list collapse while scrolling and open again, with the button
     row above them, by a chevron
     ([#25](https://github.com/schnillerman/flawless-paperless/issues/25)).
+  - The menu button shows whether the menu is open
+    ([#38](https://github.com/schnillerman/flawless-paperless/issues/38)).
+- **Releases:** [release notes](https://github.com/schnillerman/flawless-paperless/releases)
 - **Test status:** [TEST-STATUS.md](TEST-STATUS.md)
 - **Image:** `ghcr.io/schnillerman/flawless-paperless:main`
 
