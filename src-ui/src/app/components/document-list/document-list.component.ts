@@ -80,8 +80,8 @@ import { SaveViewConfigDialogComponent } from './save-view-config-dialog/save-vi
 
 // Height of the navbar once the page is scrolled
 const NAVBAR_HEIGHT = 64
-// Screens at least this wide keep the filters (Bootstrap breakpoint md)
-const NARROW_WIDTH = 768
+// Largest share of the viewport height that navbar and full panel may take
+const MAX_HEADER_SHARE = 1 / 3
 // Extra offset so that no edge of the collapsed filters shows below the navbar
 const COLLAPSE_MARGIN = 8
 const SCROLL_THRESHOLD = 10
@@ -439,28 +439,19 @@ export class DocumentListComponent
     this.resizeObserver.observe(this.stickyPanel.nativeElement)
   }
 
-  // Collapse only on narrow screens where the full panel leaves less than two
-  // rows of documents
+  // Collapse only if navbar and full panel take too much of the viewport height
   @HostListener('window:resize')
   updateCollapsibleHeight(): void {
     // The filters are hidden while bulk editing, keep the previous value
     if (this.isBulkEditing) return
 
     const panel = this.stickyPanel?.nativeElement
-    const item = this.elementRef.nativeElement.querySelector<HTMLElement>(
-      'pngx-document-card-small, pngx-document-card-large, tbody tr'
-    )
-    const row = (
-      item?.tagName === 'TR' ? item : item?.firstElementChild
-    ) as HTMLElement
-    if (!panel || !row?.offsetHeight) return
+    if (!panel?.offsetHeight) return
 
-    const available =
-      document.documentElement.clientHeight - NAVBAR_HEIGHT - panel.offsetHeight
+    const header = NAVBAR_HEIGHT + panel.offsetHeight
     const filters = panel.querySelector<HTMLElement>('pngx-filter-editor')
     this.collapsibleHeight.set(
-      document.documentElement.clientWidth < NARROW_WIDTH &&
-        available < 2 * row.offsetHeight
+      header > document.documentElement.clientHeight * MAX_HEADER_SHARE
         ? filters.offsetTop + filters.offsetHeight + COLLAPSE_MARGIN
         : 0
     )

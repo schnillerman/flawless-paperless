@@ -1007,12 +1007,6 @@ describe('DocumentListComponent', () => {
       setSize(stickyHeader(), 'offsetHeight', 270)
       setSize(filters, 'offsetTop', 16)
       setSize(filters, 'offsetHeight', 150)
-      setSize(
-        fixture.nativeElement.querySelector('pngx-document-card-small')
-          .firstElementChild,
-        'offsetHeight',
-        340
-      )
       component.updateCollapsibleHeight()
       fixture.detectChanges()
     }
@@ -1025,21 +1019,18 @@ describe('DocumentListComponent', () => {
 
     afterEach(() => {
       delete (document.documentElement as any).clientHeight
-      delete (document.documentElement as any).clientWidth
       setSize(window, 'scrollY', 0)
     })
 
-    it('should keep the filters if two rows of documents fit', () => {
+    it('should keep the filters if the header takes at most a third', () => {
       render(1080)
       expect(toggleButton()).toBeNull()
       expect(collapsedHeight()).toEqual('0px')
     })
 
-    it('should keep the filters on wide screens', () => {
-      setSize(document.documentElement, 'clientWidth', 1366)
-      render(650)
-      expect(toggleButton()).toBeNull()
-      expect(collapsedHeight()).toEqual('0px')
+    it('should collapse the filters on a phone in landscape', () => {
+      render(400)
+      expect(collapsedHeight()).toEqual('174px')
     })
 
     it('should collapse the filters on small screens and toggle them', () => {
