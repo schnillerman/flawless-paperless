@@ -6,6 +6,8 @@ Issues and pull requests of this fork that relate to [paperless-ngx/paperless-ng
 
 | Upstream | Title | Upstream state | Fork issues | Fork PRs | Release |
 | --- | --- | --- | --- | --- | --- |
+| [Issue 15222](https://redirect.github.com/paperless-ngx/paperless-ngx/issues/15222) | [BUG] The "Reset" button of the theme color runs off the screen on a phone | closed | [#24](https://github.com/schnillerman/flawless-paperless/issues/24) | — | — |
+| [Issue 15217](https://redirect.github.com/paperless-ngx/paperless-ngx/issues/15217) | [BUG] A large light outline stays around the menu button after tapping it on a phone | closed | [#22](https://github.com/schnillerman/flawless-paperless/issues/22) | — | — |
 | [PR 13031](https://redirect.github.com/paperless-ngx/paperless-ngx/pull/13031) | Clarify usage instructions for PAPERLESS_URL and related settings. | closed | — | — | — |
 | [PR 11314](https://redirect.github.com/paperless-ngx/paperless-ngx/pull/11314) | Documentation: update placeholder descriptions to use '-none-' | closed | — | — | — |
 | [PR 11313](https://redirect.github.com/paperless-ngx/paperless-ngx/pull/11313) | Documentation: update placeholder descriptions to use '-none-' | closed | — | — | — |
