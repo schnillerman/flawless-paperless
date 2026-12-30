@@ -460,7 +460,9 @@ export class DocumentListComponent
       ;(document.activeElement as HTMLElement).blur()
     }
     this.collapsibleHeight.set(
-      collapsible ? filters.offsetTop + filters.offsetHeight + COLLAPSE_MARGIN : 0
+      collapsible
+        ? filters.offsetTop + filters.offsetHeight + COLLAPSE_MARGIN
+        : 0
     )
     this.updateScrolledPast()
   }
