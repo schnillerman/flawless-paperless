@@ -541,6 +541,30 @@ describe('AppFrameComponent', () => {
     expect(component.mobileSearchHidden()).toBe(false)
   })
 
+  it('should show mobile search only at the top with a collapsing panel', () => {
+    Object.defineProperty(globalThis, 'innerWidth', {
+      value: 767,
+    })
+    document.documentElement.classList.add('pngx-panel-collapsible')
+
+    component.ngOnInit()
+
+    for (const [scrollY, hidden] of [
+      [200, true],
+      [100, true],
+      [0, false],
+    ] as [number, boolean][]) {
+      Object.defineProperty(globalThis, 'scrollY', {
+        configurable: true,
+        value: scrollY,
+      })
+      component.onWindowScroll()
+      expect(component.mobileSearchHidden()).toBe(hidden)
+    }
+
+    document.documentElement.classList.remove('pngx-panel-collapsible')
+  })
+
   it('should keep mobile search visible on desktop scroll or resize', () => {
     Object.defineProperty(globalThis, 'innerWidth', {
       value: 1024,
