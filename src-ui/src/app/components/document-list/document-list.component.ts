@@ -153,7 +153,6 @@ export class DocumentListComponent
   @ViewChild('stickyPanel')
   private stickyPanel: ElementRef<HTMLElement>
 
-
   // Height that collapses on scroll, 0 if the screen is large enough
   readonly collapsibleHeight = signal(0)
   readonly filtersExpanded = signal(false)
@@ -449,10 +448,19 @@ export class DocumentListComponent
 
     const header = NAVBAR_HEIGHT + panel.offsetHeight
     const filters = panel.querySelector<HTMLElement>('pngx-filter-editor')
-    this.collapsibleHeight.set(
+    const collapsible =
       header > document.documentElement.clientHeight * MAX_HEADER_SHARE
-        ? filters.offsetTop + filters.offsetHeight + COLLAPSE_MARGIN
-        : 0
+    // The search field is focused when the page opens, which would keep the
+    // filters expanded
+    if (
+      collapsible &&
+      !this.collapsibleHeight() &&
+      filters.contains(document.activeElement)
+    ) {
+      ;(document.activeElement as HTMLElement).blur()
+    }
+    this.collapsibleHeight.set(
+      collapsible ? filters.offsetTop + filters.offsetHeight + COLLAPSE_MARGIN : 0
     )
     this.updateScrolledPast()
   }

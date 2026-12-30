@@ -1033,6 +1033,16 @@ describe('DocumentListComponent', () => {
       expect(collapsedHeight()).toEqual('174px')
     })
 
+    it('should release the focus of the search field when collapsing', () => {
+      render(1080)
+      const input: HTMLInputElement = stickyHeader().querySelector(
+        'pngx-filter-editor input'
+      )
+      input.focus()
+      render(800)
+      expect(document.activeElement).not.toBe(input)
+    })
+
     it('should collapse the filters on small screens and toggle them', () => {
       render(800)
       expect(collapsedHeight()).toEqual('174px')
