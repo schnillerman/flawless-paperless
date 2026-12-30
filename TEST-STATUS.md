@@ -30,7 +30,7 @@ the change was tested by hand.
 - [x] **Start page setting (#1)**
   - Where: Settings, General, Appearance, "Start page": choose "Documents", save, then open the root address of the application (without "/dashboard").
   - Before: The application always opened the dashboard.
-  - Expected: It opens the Documents page. With "Dashboard" (the default) it opens the dashboard; the logo and the sidebar links are unchanged.
+  - Expected: It opens the Documents page. With "Dashboard" (the default) it opens the dashboard; the sidebar links are unchanged.
 
 - [x] **Fork version in the sidebar (#20)**
   - Where: any page, bottom of the sidebar.
@@ -56,3 +56,8 @@ the change was tested by hand.
   - Where: Documents page on a phone with large or small cards, scroll down, then tap the funnel button next to the document count. Open a filter dropdown and type a search. Repeat in landscape and on a laptop.
   - Before: Search and filters stayed on screen, and left little room for documents.
   - Expected: Search and filters scroll away; count, "Reset filters" and page numbers stay. The button shows them again without scrolling up and hides them; scrolling further down also hides them. It applies where the top bar and the full panel take more than a third of the screen height (phones, also in landscape); other screens look as before, without the button.
+
+- [ ] **The logo opens the chosen start page (#1)**
+  - Where: Settings, General, Appearance, "Start page": "Documents"; then tap the logo in the top bar.
+  - Before: The logo always opened the dashboard.
+  - Expected: It opens the Documents page; with "Dashboard" it opens the dashboard. The menu entry "Dashboard" is unchanged.
