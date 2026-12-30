@@ -74,9 +74,9 @@ $paperless-card-breakpoints: (
   transition: top 0.2s ease;
 }
 
-// The handle is at most as wide as two of the header buttons on a phone
+// The handle is about as wide as two of the icon buttons of the header
 #toggleFilters {
-  width: 180px;
+  width: 80px;
   max-width: 100%;
 }
 

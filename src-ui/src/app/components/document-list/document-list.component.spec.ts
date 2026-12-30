@@ -1060,13 +1060,18 @@ describe('DocumentListComponent', () => {
       expect(collapsedHeight()).toEqual('174px')
     })
 
-    it('should collapse the filters again on further scrolling', () => {
+    it('should stay expanded until the handle closes it', () => {
       render(800)
       scrollTo(500, -300)
       toggleButton().click()
-      scrollTo(505, -305)
-      expect(collapsedHeight()).toEqual('0px')
       scrollTo(550, -350)
+      expect(collapsedHeight()).toEqual('0px')
+      scrollTo(0, 200)
+      scrollTo(600, -400)
+      expect(collapsedHeight()).toEqual('0px')
+
+      toggleButton().click()
+      fixture.detectChanges()
       expect(collapsedHeight()).toEqual('174px')
     })
 
@@ -1103,18 +1108,6 @@ describe('DocumentListComponent', () => {
       toggleButton().click()
       fixture.detectChanges()
       expect(pageHeader().classList).not.toContain('pngx-toolbar-pinned')
-    })
-
-    it('should stay expanded while a page header dropdown is open', () => {
-      expand()
-      const menu = pageHeader().querySelector('.dropdown-menu')
-      menu.classList.add('show')
-      scrollTo(550, -350)
-      expect(collapsedHeight()).toEqual('0px')
-
-      menu.classList.remove('show')
-      scrollTo(600, -400)
-      expect(collapsedHeight()).toEqual('174px')
     })
 
     it('should not offer the button while bulk editing', () => {
