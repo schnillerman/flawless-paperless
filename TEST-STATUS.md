@@ -62,3 +62,7 @@ the change was tested by hand.
   - Before: The logo always opened the dashboard.
   - Expected: It opens the Documents page; with "Dashboard" it opens the dashboard. The menu entry "Dashboard" is unchanged.
 - [x] **Menu button shows whether the menu is open (#38)**
+- [ ] **The filters always collapse on phones (#25)**
+  - Where: Documents page on a phone in portrait, without any filter, scroll down, then tap the chevron.
+  - Before: On some phones nothing collapsed, there was no chevron and the button row could not be brought back.
+  - Expected: Search and filters scroll away, the chevron appears and brings them back with the button row.
