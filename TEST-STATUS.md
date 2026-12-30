@@ -46,3 +46,8 @@ the change was tested by hand.
   - Where: side menu, without saved views in the sidebar and without open documents.
   - Before: A large gap between "Documents" and "Manage".
   - Expected: The gap is gone; with a saved view or an open document its group and heading appear.
+
+- [ ] **"Reset" button of the theme color stays on screen (#24)**
+  - Where: Settings, General, Appearance, "Theme Color", on a phone with a German interface.
+  - Before: The button ran past the right edge and wrapped.
+  - Expected: The button is on one line, completely on screen, next to the color field.
