@@ -52,7 +52,6 @@ the change was tested by hand.
   - Before: The button ran past the right edge and wrapped.
   - Expected: The button is on one line, completely on screen, next to the color field.
 
-
 - [ ] **Search and filters collapse on small screens (#25)**
   - Where: Documents page on a phone with large or small cards, scroll down, then tap the funnel button next to the document count. Open a filter dropdown and type a search. Repeat on a laptop.
   - Before: Search and filters stayed on screen, so fewer than two rows of documents were visible.
