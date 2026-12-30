@@ -8,6 +8,16 @@ on:
   push:
     branches:
       - main
+    # only what goes into the image (see the Dockerfile) builds a new one
+    paths:
+      - .github/workflows/publish-image.yml
+      - Dockerfile
+      - .dockerignore
+      - src/**
+      - src-ui/**
+      - docker/rootfs/**
+      - pyproject.toml
+      - uv.lock
   workflow_dispatch:
     inputs:
       ref:
