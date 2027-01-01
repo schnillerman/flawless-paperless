@@ -2,8 +2,8 @@
 # See https://pre-commit.com/ for general information
 # See https://pre-commit.com/hooks.html for a listing of possible hooks
 # We actually run via https://github.com/j178/prek which is compatible
-# fork only: the upstream table and its generator
-exclude: "^(UPSTREAM\\.md|\\.github/(scripts/upstream_table\\.py|workflows/fork-upstream\\.yml))$"
+# fork only: the upstream table and release workflows with their files
+exclude: "^(UPSTREAM\\.md|\\.github/(scripts/upstream_(table\\.py|release\\.sh)|workflows/(fork-upstream|upstream-release)\\.yml|upstream-release-pr\\.md))$"
 repos:
   # General hooks
   - repo: https://github.com/pre-commit/pre-commit-hooks
